@@ -1,5 +1,6 @@
-import { AnimatePresence } from 'framer-motion'
-import { useCallback, useEffect, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { springBouncy, springSoft, tabPanel } from '../utils/motionPresets'
 import type { InventoryItem } from '../config/inventory'
 import { useGameState } from '../hooks/useGameState'
 import { useKonami } from '../hooks/useKonami'
@@ -43,6 +44,13 @@ export function AppShell() {
   const [showEnergy, setShowEnergy] = useState(false)
   const [starTaps, setStarTaps] = useState(0)
   const [resetConfirm, setResetConfirm] = useState(false)
+  const reduced = useReducedMotion()
+  const tabDirection = useRef(0)
+
+  const setTabWithDirection = (next: Tab) => {
+    tabDirection.current = next === 'inventory' ? 1 : -1
+    setTab(next)
+  }
 
   const triggerSecretAchievement = useCallback(() => {
     if (state.starSecretFound && state.konamiUnlocked) return
@@ -107,72 +115,104 @@ export function AppShell() {
   }
 
   return (
-    <div className="min-h-svh flex flex-col parchment-bg text-deep max-w-4xl mx-auto w-full">
+    <div className="app-shell parchment-bg text-deep">
       <AnimatePresence>
         {!state.introComplete && <IntroScreen key="intro" onComplete={completeIntro} />}
       </AnimatePresence>
 
-      <header className="sticky top-0 z-40 rpg-border border-x-0 border-t-0 bg-forest text-parchment px-4 py-3 flex items-center justify-between gap-2">
-        <div>
+      <header className="sticky top-0 z-40 vivid-header text-parchment px-3 py-3 sm:px-4 flex items-start justify-between gap-2 pt-[max(0.75rem,env(safe-area-inset-top))]">
+        <div className="min-w-0 flex-1">
           <button
             type="button"
             onClick={onStarTap}
-            className="text-left group"
+            className="text-left group max-w-full"
             aria-label="Étoile mystérieuse"
           >
-            <span className="text-gold mr-1 group-active:scale-125 inline-block transition-transform">✦</span>
-            <span className="text-xs font-[family-name:var(--font-pixel)] block leading-tight">
-              Side Quest Pack
+            <motion.span
+              className="text-gold mr-1 inline-block text-lg"
+              aria-hidden
+              animate={
+                reduced
+                  ? {}
+                  : {
+                      rotate: [0, 8, -8, 0],
+                      scale: [1, 1.12, 1],
+                    }
+              }
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              ✦
+            </motion.span>
+            <span className="text-xs sm:text-sm font-[family-name:var(--font-pixel)] font-bold block leading-tight">
+              Pack quêtes secondaires
             </span>
           </button>
-          <p className="text-[10px] text-kraft/90">Joueur : Malick · {explorationCount}/{totalItems} loot</p>
+          <p className="text-[11px] sm:text-xs text-parchment/90 mt-1">
+            Malick · {explorationCount}/{totalItems} butin
+            {state.achievements.length > 0 && (
+              <span className="ml-1" title="Succès">
+                · 🏆 {state.achievements.length}
+              </span>
+            )}
+          </p>
         </div>
-        <div className="flex gap-2 items-center">
-          {state.achievements.length > 0 && (
-            <span className="hidden sm:inline text-[10px] text-gold" title="Succès">
-              🏆 {state.achievements.length}
-            </span>
-          )}
-          <RpgButton
-            variant="ghost"
-            className="!min-h-9 !px-2 !text-xs"
-            onClick={() => setResetConfirm(true)}
-          >
-            Reset
-          </RpgButton>
-        </div>
+        <RpgButton
+          variant="ghost"
+          className="!min-h-9 !px-2.5 !text-xs shrink-0 !border-parchment/50"
+          onClick={() => setResetConfirm(true)}
+          aria-label="Réinitialiser la progression"
+        >
+          <span className="sm:hidden" aria-hidden>
+            ↺
+          </span>
+          <span className="hidden sm:inline">Réinitialiser</span>
+        </RpgButton>
       </header>
 
-      <main className="flex-1 p-4 pb-24">
-        <div className="h-2 rpg-border-inset bg-parchment mb-4 overflow-hidden rounded-sm">
-          <div
-            className="h-full bg-gold transition-all duration-500"
-            style={{ width: `${(explorationCount / totalItems) * 100}%` }}
+      <main className="main-scroll">
+        <div className="h-3 rpg-border-inset bg-white/80 mb-4 overflow-hidden rounded-md">
+          <motion.div
+            className="h-full progress-vivid origin-left"
+            initial={false}
+            animate={{ width: `${(explorationCount / totalItems) * 100}%` }}
+            transition={reduced ? { duration: 0 } : springBouncy}
             role="progressbar"
             aria-valuenow={explorationCount}
             aria-valuemin={0}
             aria-valuemax={totalItems}
           />
         </div>
-        {tab === 'profile' && <PlayerProfile bassUnlocked={state.bassUnlocked} />}
-        {tab === 'inventory' && (
-          <InventoryGrid exploredItems={state.exploredItems} onSelect={setSelected} />
-        )}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={tab}
+            custom={tabDirection.current}
+            variants={tabPanel}
+            initial={reduced ? false : 'initial'}
+            animate="animate"
+            exit={reduced ? undefined : 'exit'}
+            className="will-change-transform"
+          >
+            {tab === 'profile' && <PlayerProfile bassUnlocked={state.bassUnlocked} />}
+            {tab === 'inventory' && (
+              <InventoryGrid exploredItems={state.exploredItems} onSelect={setSelected} />
+            )}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-40 flex justify-center p-3 pointer-events-none">
-        <div className="pointer-events-auto flex gap-2 rpg-border bg-forest p-1.5 rounded-sm max-w-md w-full">
+      <nav className="bottom-nav-wrap" aria-label="Navigation principale">
+        <div className="bottom-nav-inner flex gap-2 rpg-border vivid-header p-1.5 rounded-md">
           <RpgButton
             variant={tab === 'profile' ? 'secondary' : 'ghost'}
-            className={`flex-1 !min-h-10 ${tab !== 'profile' ? '!text-parchment' : ''}`}
-            onClick={() => setTab('profile')}
+            className={`flex-1 !min-h-11 !text-sm ${tab === 'profile' ? '!text-deep !font-bold' : ''}`}
+            onClick={() => setTabWithDirection('profile')}
           >
             Profil
           </RpgButton>
           <RpgButton
             variant={tab === 'inventory' ? 'secondary' : 'ghost'}
-            className={`flex-1 !min-h-10 ${tab !== 'inventory' ? '!text-parchment' : ''}`}
-            onClick={() => setTab('inventory')}
+            className={`flex-1 !min-h-11 !text-sm ${tab === 'inventory' ? '!text-deep !font-bold' : ''}`}
+            onClick={() => setTabWithDirection('inventory')}
           >
             Inventaire
           </RpgButton>
@@ -216,29 +256,42 @@ export function AppShell() {
       <FinaleOverlay open={showFinale} onClose={() => setShowFinale(false)} />
       <EnergyToast show={showEnergy} />
 
-      {resetConfirm && (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-deep/80">
-          <div className="rpg-border parchment-bg p-6 max-w-sm w-full text-deep text-center space-y-4">
-            <p className="text-sm">Réinitialiser toute la progression sur cet appareil ?</p>
-            <div className="flex gap-2">
-              <RpgButton variant="secondary" className="flex-1" onClick={() => setResetConfirm(false)}>
-                Annuler
-              </RpgButton>
-              <RpgButton
-                variant="primary"
-                className="flex-1"
-                onClick={() => {
-                  resetGame()
-                  setResetConfirm(false)
-                  setTab('inventory')
-                }}
-              >
-                Confirmer
-              </RpgButton>
-            </div>
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {resetConfirm && (
+          <motion.div
+            className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-deep/80 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <motion.div
+              className="rpg-border parchment-bg p-6 max-w-sm w-full text-deep text-center space-y-4"
+              initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.9, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 8 }}
+              transition={springSoft}
+            >
+              <p className="text-sm">Réinitialiser toute la progression sur cet appareil ?</p>
+              <div className="flex gap-2">
+                <RpgButton variant="secondary" className="flex-1" onClick={() => setResetConfirm(false)}>
+                  Annuler
+                </RpgButton>
+                <RpgButton
+                  variant="primary"
+                  className="flex-1"
+                  onClick={() => {
+                    resetGame()
+                    setResetConfirm(false)
+                    setTabWithDirection('inventory')
+                  }}
+                >
+                  Confirmer
+                </RpgButton>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

@@ -12,14 +12,14 @@ export interface Skill {
 
 export const playerProfile = {
   name: 'Malick',
-  className: 'Creative Developer',
-  specialization: 'Multidisciplinary Explorer',
-  titleFlavor: 'Main quest: Developer · Side quests: Unlimited',
+  className: 'Développeur créatif',
+  specialization: 'Explorateur multidisciplinaire',
+  titleFlavor: 'Quête principale : développeur, quêtes secondaires : illimitées',
   skills: [
     {
       id: 'dev',
       label: 'Développement',
-      labelEn: 'Core skill',
+      labelEn: 'compétence clé',
       level: 88,
       max: 100,
       status: 'main',
@@ -28,7 +28,7 @@ export const playerProfile = {
     {
       id: 'knit',
       label: 'Tricot',
-      labelEn: 'Active skill',
+      labelEn: 'compétence active',
       level: 64,
       max: 100,
       status: 'active',
@@ -37,25 +37,25 @@ export const playerProfile = {
     {
       id: 'read',
       label: 'Lecture',
-      labelEn: 'In progress',
+      labelEn: 'en cours',
       level: 52,
       max: 100,
       status: 'progress',
-      flavor: 'XP en cours — file d’attente de mondes en attente.',
+      flavor: 'XP en cours : file d’attente de mondes en attente.',
     },
     {
       id: 'bass',
       label: 'Basse',
-      labelEn: 'Locked',
+      labelEn: 'verrouillée',
       level: 8,
       max: 100,
       status: 'locked',
-      flavor: 'Compétence à débloquer — le loot est dans la boîte n°3.',
+      flavor: 'Compétence à débloquer : le butin est dans la boîte n°3.',
     },
     {
       id: 'curiosity',
       label: 'Curiosité',
-      labelEn: 'MAX',
+      labelEn: 'max',
       level: 100,
       max: 100,
       status: 'max',

@@ -20,6 +20,11 @@ export interface InventoryItem {
   actionLabel: string
 }
 
+/** Libellé affiché dans l’UI (toujours français). */
+export function itemDisplayName(item: Pick<InventoryItem, 'name' | 'nameFr'>): string {
+  return item.nameFr || item.name
+}
+
 export const rarityLabels: Record<Rarity, string> = {
   common: 'Commun',
   rare: 'Rare',
@@ -32,7 +37,7 @@ export const inventoryItems: InventoryItem[] = [
   {
     id: 'yarn',
     slot: '01',
-    name: 'The Yarn Artifact',
+    name: 'L’artefact de laine',
     nameFr: 'L’artefact de laine',
     rarity: 'rare',
     bonus: '+10 créativité',
@@ -44,7 +49,7 @@ export const inventoryItems: InventoryItem[] = [
   {
     id: 'knowledge',
     slot: '02',
-    name: 'The Knowledge Token',
+    name: 'Le jeton de connaissance',
     nameFr: 'Le jeton de connaissance',
     rarity: 'rare',
     bonus: '+15 connaissance',
@@ -56,32 +61,32 @@ export const inventoryItems: InventoryItem[] = [
   {
     id: 'bass',
     slot: '03',
-    name: 'The Bass Initiation Kit',
-    nameFr: 'Kit d’initiation basse',
+    name: 'Le kit d’initiation basse',
+    nameFr: 'Le kit d’initiation basse',
     rarity: 'unique',
     bonus: 'Nouvelle compétence débloquée',
     description:
       'Médiator, accordeur imaginaire et une ligne de basse qui attend d’être jouée pour la première fois.',
     action: 'bass',
-    actionLabel: 'Bass Player — Level 01',
+    actionLabel: 'Joueur de basse : niveau 01',
   },
   {
     id: 'developer',
     slot: '04',
-    name: 'The Developer Relic',
+    name: 'La relique développeur',
     nameFr: 'La relique développeur',
     rarity: 'epic',
-    bonus: '+20 debugging',
+    bonus: '+20 débogage',
     description:
-      'Fragment de terminal fossile, compilé avec amour et café. Contient des easter eggs non documentés.',
+      'Vestige de terminal vintage, bricolé entre deux cafés. Recèle des easter eggs absents de toute documentation.',
     action: 'terminal',
     actionLabel: 'Ouvrir le terminal',
   },
   {
     id: 'energy',
     slot: '05',
-    name: 'The Energy Potion',
-    nameFr: 'Potion d’énergie',
+    name: 'La potion d’énergie',
+    nameFr: 'La potion d’énergie',
     rarity: 'common',
     bonus: '+50 énergie',
     description:
@@ -92,7 +97,7 @@ export const inventoryItems: InventoryItem[] = [
   {
     id: 'secret',
     slot: '06',
-    name: 'The Secret Quest',
+    name: 'La quête secrète',
     nameFr: 'La quête secrète',
     rarity: 'legendary',
     bonus: '???',

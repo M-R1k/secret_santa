@@ -1,3 +1,5 @@
+import { useId } from 'react'
+
 type IllusProps = { className?: string }
 
 export function YarnIllustration({ className = '' }: IllusProps) {
@@ -40,17 +42,33 @@ export function BassIllustration({ className = '' }: IllusProps) {
 }
 
 export function TerminalIllustration({ className = '' }: IllusProps) {
+  const clipId = useId()
   return (
     <svg viewBox="0 0 64 64" className={`pixel-crisp ${className}`} aria-hidden>
+      <defs>
+        <clipPath id={clipId}>
+          <rect x="12" y="18" width="40" height="26" rx="1" />
+        </clipPath>
+      </defs>
       <rect width="64" height="64" fill="#F1E7D2" />
       <rect x="8" y="14" width="48" height="36" fill="#202521" />
       <rect x="12" y="18" width="40" height="26" fill="#263E35" />
-      <text x="14" y="30" fill="#C8A45D" fontSize="8" fontFamily="monospace">
-        {'> git pull joy'}
-      </text>
-      <text x="14" y="40" fill="#7cb87c" fontSize="7" fontFamily="monospace">
-        OK
-      </text>
+      <g clipPath={`url(#${clipId})`}>
+        <text
+          x="13"
+          y="29"
+          fill="#C8A45D"
+          fontSize="4.4"
+          fontFamily="monospace"
+          textLength="37"
+          lengthAdjust="spacingAndGlyphs"
+        >
+          {'> git pull joy'}
+        </text>
+        <text x="13" y="38" fill="#7cb87c" fontSize="5.5" fontFamily="monospace">
+          OK
+        </text>
+      </g>
       <rect x="22" y="52" width="20" height="4" fill="#B89B72" />
     </svg>
   )
@@ -86,19 +104,23 @@ export function ChestIllustration({ className = '' }: IllusProps) {
   )
 }
 
-export function PixelAvatar({ className = '' }: IllusProps) {
+/** Portrait depuis https://malbag-dev.netlify.app/ (fichier local public/avatars/malick.jpg) */
+const MALICK_AVATAR_SRC = '/avatars/malick.jpg'
+
+export function PixelAvatar({
+  className = '',
+  alt = 'Malick Baguiri',
+}: IllusProps & { alt?: string }) {
   return (
-    <svg viewBox="0 0 48 48" className={`pixel-crisp ${className}`} aria-hidden>
-      <rect width="48" height="48" fill="#263E35" />
-      <rect x="16" y="8" width="16" height="12" fill="#c9a66b" />
-      <rect x="14" y="18" width="20" height="4" fill="#202521" />
-      <rect x="12" y="22" width="24" height="14" fill="#3d5a80" />
-      <rect x="14" y="36" width="8" height="10" fill="#202521" />
-      <rect x="26" y="36" width="8" height="10" fill="#202521" />
-      <rect x="18" y="12" width="4" height="4" fill="#202521" />
-      <rect x="26" y="12" width="4" height="4" fill="#202521" />
-      <rect x="20" y="26" width="8" height="4" fill="#C8A45D" />
-    </svg>
+    <img
+      src={MALICK_AVATAR_SRC}
+      alt={alt}
+      width={112}
+      height={112}
+      loading="lazy"
+      decoding="async"
+      className={`block object-cover object-[center_22%] bg-deep ${className}`}
+    />
   )
 }
 

@@ -1,4 +1,4 @@
-export const terminalWelcome = `MalickOS Terminal v0.26.12 — type 'help' for commands.`
+export const terminalWelcome = `Terminal MalickOS v0.26.12, tape « help » pour la liste des commandes.`
 
 export const terminalQuickCommands = [
   'help',

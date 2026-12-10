@@ -50,7 +50,7 @@ export function FinaleOverlay({ open, onClose }: FinaleOverlayProps) {
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: 'spring', damping: 18 }}
           >
-            <p className="text-xs font-[family-name:var(--font-pixel)] text-gold tracking-widest mb-2">
+            <p className="text-xs font-[family-name:var(--font-pixel)] text-ember font-bold tracking-widest mb-2">
               {finaleMessage.achievementSubtitle}
             </p>
             <h2 id="finale-title" className="text-xl sm:text-2xl font-bold text-forest mb-4">
@@ -58,7 +58,7 @@ export function FinaleOverlay({ open, onClose }: FinaleOverlayProps) {
             </h2>
             <p className="text-sm leading-relaxed mb-4">{finaleMessage.body}</p>
             <p className="text-base font-semibold text-forest">{finaleMessage.signOff}</p>
-            <p className="text-sm text-kraft mt-1">— {finaleMessage.author}</p>
+            <p className="text-sm text-kraft mt-1">Par {finaleMessage.author}</p>
             <RpgButton className="mt-6 w-full" variant="primary" onClick={onClose}>
               Retour à l&apos;aventure
             </RpgButton>

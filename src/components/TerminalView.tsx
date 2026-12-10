@@ -44,7 +44,7 @@ export function TerminalView({ open, onClose, state, onPatch }: TerminalViewProp
   }
 
   return (
-    <ModalShell open={open} onClose={onClose} title="Developer Relic — Terminal" wide>
+    <ModalShell open={open} onClose={onClose} title="Relique développeur : terminal" wide>
       <div className="rounded-sm bg-deep text-parchment font-mono text-xs sm:text-sm border-2 border-kraft overflow-hidden">
         <div ref={scrollRef} className="h-48 sm:h-56 overflow-y-auto p-3 space-y-1 whitespace-pre-wrap">
           {lines.map((line, i) => (

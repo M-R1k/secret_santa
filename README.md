@@ -53,7 +53,7 @@ git init
 git branch -M main
 git remote add origin https://github.com/M-R1k/secret_santa.git
 git add .
-git commit -m "Malick's Side Quest Starter Pack — expérience Secret Santa"
+git commit -m "Malick's Side Quest Starter Pack : expérience Secret Santa"
 git push -u origin main
 ```
 
@@ -98,4 +98,4 @@ Copier `.env.example` vers `.env` pour le développement local si besoin.
 
 ## Licence / usage
 
-Projet privé cadeau — ne pas indexer publiquement.
+Projet privé cadeau : ne pas indexer publiquement.
