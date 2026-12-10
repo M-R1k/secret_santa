@@ -54,18 +54,20 @@ export function TerminalView({ open, onClose, state, onPatch }: TerminalViewProp
           ))}
         </div>
         <form
-          className="flex border-t border-kraft/40"
+          className="flex items-center gap-1.5 border-t border-kraft/40 px-3 py-2 focus-within:shadow-[inset_0_0_0_2px_var(--color-gold)]"
           onSubmit={(e) => {
             e.preventDefault()
             submit(input)
           }}
         >
-          <span className="pl-3 py-2 text-gold">$</span>
+          <span className="shrink-0 text-gold leading-none select-none" aria-hidden="true">
+            $
+          </span>
           <input
             ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            className="flex-1 bg-transparent py-2 px-2 outline-none text-parchment min-w-0"
+            className="terminal-command-input flex-1 min-w-0 border-0 bg-transparent p-0 text-parchment outline-none focus-visible:outline-none"
             aria-label="Commande terminal"
             autoCapitalize="off"
             autoCorrect="off"

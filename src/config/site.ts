@@ -1,6 +1,6 @@
 /** URL de production, utilisée pour le script generate-qr */
 export const PRODUCTION_URL =
-  import.meta.env.VITE_SITE_URL ?? 'https://votre-site.vercel.app'
+  import.meta.env.VITE_SITE_URL ?? 'https://secret-santa-delta-smoky.vercel.app/'
 
 export const STORAGE_KEY = 'malick-side-quest-v1'
 
