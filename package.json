@@ -11,7 +11,6 @@
     "generate-qr": "node scripts/generate-qr.mjs"
   },
   "dependencies": {
-    "@typescript/typescript-win32-x64": "^7.0.2",
     "framer-motion": "^15.0.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
