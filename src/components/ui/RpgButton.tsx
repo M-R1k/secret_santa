@@ -1,11 +1,11 @@
-import { motion, useReducedMotion } from 'framer-motion'
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { motion, useReducedMotion, type HTMLMotionProps } from 'framer-motion'
+import type { ReactNode } from 'react'
 import { springSnappy } from '../../utils/motionPresets'
 
-interface RpgButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+type RpgButtonProps = {
   variant?: 'primary' | 'secondary' | 'ghost'
   children: ReactNode
-}
+} & Omit<HTMLMotionProps<'button'>, 'children'>
 
 export function RpgButton({
   variant = 'primary',
